@@ -1,0 +1,97 @@
+name: Build, test and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  test-cross-platform:
+    timeout-minutes: 120
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "numpy>=1.26"
+      - name: Check version consistency
+        env:
+          ORCA_PLUGIN_VERSION: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+        run: python -B scripts/verify_release_version.py
+      - run: python -B -W error -m unittest discover -s tests -v
+      - run: python -B -W error -m unittest discover -s scripts -p test_orcacloud_publish.py -v
+      - run: python -B -W error scripts/build_and_install.py --no-install
+      - name: Verify import and export workflow without a browser
+        run: node scripts/check_workflow.cjs
+      - name: Install browser test tools
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/orca-ui-tools" --no-save --package-lock=false playwright@1.62.1
+          node "$RUNNER_TEMP/orca-ui-tools/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Real UI and Python bridge
+        if: runner.os == 'Linux'
+        env:
+          ORCA_PLAYWRIGHT_MODULE: ${{ runner.temp }}/orca-ui-tools/node_modules/playwright
+          ORCA_TEST_PYTHON: python
+        run: node scripts/check_ui.cjs
+
+  attach-release-assets:
+    timeout-minutes: 15
+    needs: test-cross-platform
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Build exact release
+        env:
+          ORCA_PLUGIN_VERSION: ${{ github.ref_name }}
+        run: |
+          python -B scripts/verify_release_version.py
+          python -m pip install "numpy>=1.26"
+          python -B -W error scripts/build_and_install.py --no-install
+      - name: Create verified draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          python -B scripts/release_checksums.py
+          notes="docs/RELEASE_NOTES_${RELEASE_TAG#v}.md"
+          if [ -f "$notes" ]; then
+            notes_args=(--notes-file "$notes")
+          else
+            notes_args=(--generate-notes)
+          fi
+          files=(dist/orca_crochet_generator.py dist/orca_crochet_generator_any.py dist/orca_crochet_generator-*.whl assets/icon.svg assets/icon.png assets/icon.jpg assets/thumbnail.png dist/SHA256SUMS.txt)
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${files[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" --draft --verify-tag --title "Orca Crochet Studio ${RELEASE_TAG#v}" "${notes_args[@]}" "${files[@]}"
+          fi

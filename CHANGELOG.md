@@ -1,0 +1,35 @@
+# Changelog
+
+## 1.4.0 — first public distribution prepared 2026-11-26
+
+- Current workflow: explicit active-plate import, one-object choice when needed, surface selection, Preview and Apply approved copy.
+- Ten offline languages; page/dock views; background geometry with progress, cancellation and source revalidation.
+- Whole-face material painting and sparse color slot preservation; clear refusals for unsupported input.
+- Public repository preparation, bilingual guides, eight marketplace cards and approved teddy branding.
+- CI creates draft releases after cross-platform verification; OrcaCloud OIDC uses the new listing's own UUID and may update the bilingual description.
+- Runtime source is unchanged from the working 1.4.0 baseline. See docs/VALIDATION.md for verification scope and remote-publication status.
+
+## Historical development notes
+
+The notes below describe earlier stages and their validation status at that time.
+
+## 1.1.0 — 2026-11-25
+
+- Preserva os avanços da outra IA: Amigurumi, mapeamento orgânico, seleção por partes e 3MF para envio de várias partes/cores.
+- Unifica versão do manifesto, pacote, schema e build.
+- Corrige exportação/envio que aplicavam relevo enquanto a prévia ainda mostrava o original.
+- Divide cascas desconectadas em cada objeto de um 3MF e limita a 256 partes selecionáveis.
+- Sincroniza reset, seleções e máscara Z; bloqueia ações sem prévia atual e sinaliza falhas de importação preservando o modelo anterior.
+- Atualiza documentação de retomada e testes de regressão. Instalação desta candidata e validação nativa continuam pendentes.
+
+## 1.0.1 — 2026-11-23
+
+- Integra a identidade do ursinho ao ícone nativo, bundle, wheel e assets do marketplace.
+- Conecta o modificador STL/3MF ao controlador, materiais, máscara de altura, subdivisão e exportação.
+- Troca a simulação de prévia por WebGL2 da malha real e remove indicadores fixos de consumo e suportes.
+- Conecta a bridge JavaScript oficial e as callbacks do painel lateral.
+- Corrige controles do perfil, furo de drenagem, pratinho e fileiras degeneradas da parede interna.
+- Adiciona proteção de materiais não selecionados, XML escapado e validação dos parâmetros e nomes de presets.
+- Prepara documentação PT-BR/EN, CI, publicador e regressões adicionais.
+
+Validação nativa e publicação permanecem pendentes, conforme `docs/VALIDACAO.md`.

@@ -1,0 +1,24 @@
+{
+  "language": "en",
+  "realPluginUI": true,
+  "realGeometryCalculation": true,
+  "nativeHost": false,
+  "substitutePlateSDK": true,
+  "originalProceduralFixture": false,
+  "userApprovedExample": true,
+  "faces": 1000000,
+  "selected": [
+    1
+  ],
+  "parts": [
+    {
+      "name": "korthaarrood.stl",
+      "face_count": 108152,
+      "colors": {
+        "1": "#FFBA6F",
+        "2": "#000000"
+      }
+    }
+  ],
+  "applyEnabled": true
+}

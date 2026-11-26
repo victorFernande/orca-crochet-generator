@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orca-crochet-generator"
+version = "1.4.0"
+description = "Apply a crochet-inspired relief to selected surfaces of an active-plate object, with explicit preview and preserved material colors."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+  { name = "Orca Crochet Studio" }
+]
+dependencies = [
+  "numpy>=1.26",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+crochet_studio = ["icon.svg", "locales/*.json"]
+
+[tool.orcaslicer.plugin]
+name = "Orca Crochet Studio"
+description = "Apply a crochet-inspired relief to selected surfaces of an active-plate object, with explicit preview and preserved material colors."
+author = "Orca Crochet Studio"
+version = "1.4.0"
