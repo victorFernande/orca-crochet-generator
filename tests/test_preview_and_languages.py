@@ -53,6 +53,7 @@ class TestPreviewAndLanguages(unittest.TestCase):
 
     def test_language_persists_and_manual_choice_overrides_host(self):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,APPDATA=folder), \
+             patch('crochet_studio.plugin_main.orca.host.plugin.storage',return_value=folder), \
              patch('crochet_studio.plugin_main.orca.host.app_language',return_value='de_DE',create=True):
             first=CrochetStudioPageCapability();first.post_message=lambda p:None
             self.assertEqual(first._get_language(),'de')

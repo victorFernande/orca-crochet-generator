@@ -101,7 +101,7 @@ class TestSimplePlateWorkflow(unittest.TestCase):
              patch('crochet_studio.plugin_main.dispatch_files_to_plater') as send, \
              patch('crochet_studio.plugin_main._apply_slicer_mechanical_presets_async') as settings:
             cap.on_message({'type':'apply_to_plate','surface_ids':[1]})
-        self.assertFalse(messages[-1]['ok']);self.assertIn('bandeja mudou',messages[-1]['message'])
+        self.assertFalse(messages[-1]['ok']);self.assertEqual(messages[-1]['message_key'],'error_plate_changed')
         send.assert_not_called();settings.assert_not_called()
 
     def test_ui_has_only_import_surface_preview_apply_and_language(self):
