@@ -9,7 +9,7 @@
 | Chromium/WebGL interface | Passed in page and dock; ten languages; no page errors; two isolated exports. |
 | Source object isolation | Passed: active plate only, one chosen logical object, no geometry before choice, no empty-plate fallback. |
 | Preview behavior | Passed: cancellation, stale-result rejection and retained material colors/language changes. |
-| Marketplace captures | Actual interface/controller and calculated relief on the user-approved cat example; native SDK substituted. Source capture unchanged and not distributed. |
+| Marketplace captures | Three native PNG screenshots supplied by the user: original, selected surface and crochet preview. Source copies are byte-identical by SHA-256. The source 3D model is not distributed. |
 | Marketing assets | Eight 1600×900 PNGs and editable SVGs; renderer checked text bounds; images visually reviewed. |
 | Runtime source / existing plugin tests | SHA-256 identical to the working 1.4.0 project. |
 | Native app / physical printing | Not exercised in this publication pass. The user reports the current plugin working. |

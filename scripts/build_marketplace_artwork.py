@@ -1,4 +1,4 @@
-"""Bilingual 1600x900 cards from approved branding and real isolated UI captures.
+"""Bilingual 1600x900 cards from branding and user-supplied native screenshots.
 
 MIT artwork template: (c) 2026 Orca Gear Studio, Orca Vase Studio,
 Orca Box Studio; adaptation (c) 2026 Victor Fernandes. See LICENSE/NOTICE.md.
@@ -74,8 +74,8 @@ def main():
               text(64, 611, tr('Calculate only when you click.', 'Calcule somente quando clicar.'), 25, '#9cb8af'),
               text(64, 693, tr('03   APPLY THE APPROVED COPY', '03   APLIQUE A CÓPIA APROVADA'), 23, ACCENT, 600),
               text(64, 738, tr('Inspect the relief before slicing.', 'Confira o relevo antes de fatiar.'), 25, '#9cb8af'),
-              picture(OUT / f'source-workspace-{lang}.png', 756, 155, 790, 620),
-              text(1536, 803, tr('USER’S CAT EXAMPLE · ACTUAL PLUGIN UI', 'EXEMPLO DO GATO DO USUÁRIO · INTERFACE REAL'), 15, '#9cb8af', end=True)]
+              picture(OUT / 'sources/cat-preview.png', 756, 155, 790, 620),
+              text(1536, 803, tr('USER SCREENSHOT · PORTUGUESE UI', 'CAPTURA DO USUÁRIO · INTERFACE REAL'), 15, '#9cb8af', end=True)]
         write('02-simple-workflow', p)
         p = frame(tr('03 / BEFORE AND AFTER', '03 / ANTES E DEPOIS'), pt)
         p += [text(64, 237, tr('TEXTURE WHERE', 'TEXTURA ONDE'), 63, weight=750),
@@ -85,8 +85,8 @@ def main():
               text(64, 590, tr('SUBTLE AMIGURUMI-INSPIRED RELIEF', 'RELEVO SUAVE INSPIRADO EM AMIGURUMI'), 20, ACCENT, 600),
               text(64, 644, tr('2 mm yarn / 0.5 mm relief parameters', 'Parâmetros: fio 2 mm / relevo 0,5 mm'), 24, '#9cb8af'),
               text(64, 752, tr('Review geometry and filament assignments.', 'Confira a geometria e os filamentos.'), 24),
-              viewer_crop(OUT / f'source-original-{lang}.png', 770, 178, 366, 530, (175, 180, 430, 570)),
-              viewer_crop(OUT / f'source-result-{lang}.png', 1160, 178, 366, 530, (142, 68, 430, 570)),
+              viewer_crop(OUT / 'sources/cat-original.png', 770, 178, 366, 530, (470, 140, 510, 680)),
+              viewer_crop(OUT / 'sources/cat-preview.png', 1160, 178, 366, 530, (498, 146, 510, 680)),
               text(953, 748, tr('ORIGINAL', 'ORIGINAL'), 20, '#9cb8af', 600, end=True),
               text(1450, 748, tr('CROCHET PREVIEW', 'PRÉVIA DO CROCHÊ'), 20, ACCENT, 600, end=True),
               text(1536, 803, tr('USER’S CAT EXAMPLE · CALCULATED GEOMETRY', 'EXEMPLO DO GATO DO USUÁRIO · GEOMETRIA CALCULADA'), 15, '#9cb8af', end=True)]
@@ -99,8 +99,8 @@ def main():
               text(64, 589, tr('ACTIVE PLATE · ONE LOGICAL OBJECT', 'BANDEJA ATIVA · UM OBJETO LÓGICO'), 22, weight=600),
               text(64, 644, tr('Page or dock. No extra parameter panels.', 'Página ou painel. Sem controles extras.'), 24, '#9cb8af'),
               text(64, 746, tr('Local geometry processing. MIT license.', 'Geometria processada localmente. MIT.'), 25),
-              picture(OUT / f'source-selection-{lang}.png', 756, 155, 790, 620),
-              text(1536, 803, tr('ACTUAL UI · SELECTION BEFORE PREVIEW', 'INTERFACE REAL · SELEÇÃO ANTES DO PREVIEW'), 16, '#9cb8af', end=True)]
+              picture(OUT / 'sources/cat-selected.png', 756, 155, 790, 620),
+              text(1536, 803, tr('USER SCREENSHOT · SELECTION BEFORE PREVIEW', 'CAPTURA DO USUÁRIO · SELEÇÃO ANTES DO PREVIEW'), 15, '#9cb8af', end=True)]
         write('04-local-workspace', p)
     print('Eight editable bilingual SVG cards created.')
 

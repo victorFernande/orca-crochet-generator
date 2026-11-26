@@ -54,6 +54,6 @@ Tagged commits run tests on Windows, Linux and macOS and create a draft GitHub r
 
 ## Artwork and license
 
-The teddy bear is branding artwork, not a bundled sample model or a promise of identical generated geometry. Marketing screenshots use the user-approved cat example (korthaarrood) in this plugin's actual interface, with an isolated SDK substitute. The source model is not distributed. See [artwork provenance](docs/orcacloud/README.md).
+The teddy bear is branding artwork, not a bundled sample model or a promise of identical generated geometry. Marketing screenshots are the three exact native OrcaSlicer captures supplied by the user for the cat example (korthaarrood). Their original PNG pixels are preserved. Banner copy is bilingual; the captured interface stays in Portuguese. The source model is not distributed. See [artwork provenance](docs/orcacloud/README.md).
 
 MIT © 2026 Victor Fernandes. By **@VictorFernande**. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md).

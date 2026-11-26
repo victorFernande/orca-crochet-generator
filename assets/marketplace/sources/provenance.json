@@ -1,0 +1,30 @@
+{
+  "source": "native OrcaSlicer screenshots supplied by the user",
+  "approvedForMarketing": true,
+  "interfaceLanguage": "pt",
+  "originalPixelsUnchanged": true,
+  "source3DModelDistributed": false,
+  "images": {
+    "original": {
+      "sourceFile": "ChatGPT Image Nov 26, 2026, 12_04_12 PM.png",
+      "file": "cat-original.png",
+      "width": 1795,
+      "height": 899,
+      "sha256": "738164609bcb23c8a0f85d6ab76c4902a5b96e84f2868c7b42fb1c736c496938"
+    },
+    "selected": {
+      "sourceFile": "ChatGPT Image Nov 26, 2026, 12_04_46 PM.png",
+      "file": "cat-selected.png",
+      "width": 1820,
+      "height": 931,
+      "sha256": "f2909cbd897736a3b294412b9a30b21538e66d9da68f8957259f693d1f1ce469"
+    },
+    "preview": {
+      "sourceFile": "ChatGPT Image Nov 26, 2026, 12_05_01 PM.png",
+      "file": "cat-preview.png",
+      "width": 1818,
+      "height": 916,
+      "sha256": "ee7897bde5999c0bd5e244c78f4aefb3a20a14538cdc69478c05c8f0ecee50bc"
+    }
+  }
+}

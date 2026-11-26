@@ -4,7 +4,7 @@ Current functional baseline: 1.4.0. The user reports Crochet Studio working. Thi
 
 Read AGENTS.md, README.md, docs/ARCHITECTURE.md and docs/PUBLISHING.md. Source, tests, build scripts, approved branding and public documentation are curated for the new public repository victorFernande/orca-crochet-generator, following Orca Box Studio.
 
-The user requested the korthaarrood cat example for demonstration images, replacing the initial synthetic study. The teddy remains branding. Only approved screenshot assets are distributed, not the cat model or private native capture.
+The user requested the korthaarrood cat example for demonstration images. The final gallery uses the three exact native screenshots supplied in assets, replacing earlier reproduced captures. Original PNGs and SHA-256 provenance are in assets/marketplace/sources. Banner copy is PT/EN; the native UI in these screenshots remains Portuguese. The teddy remains branding. Only approved screenshot assets are distributed, not the cat model or private native capture.
 
 This is the FIRST OrcaCloud listing. No Crochet cloud UUID was supplied. Do not copy Box Studio's UUID or mark the listing live without a verified result. Set repository variable ORCACLOUD_PLUGIN_ID after creating and connecting the correct listing. Workflow publication is skipped until configured.
 
