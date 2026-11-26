@@ -1,3 +1,12 @@
+# SDK boundary fix — 1.4.1, 2026-11-26
+
+The public 1.4.0 listing is live at https://cloud.orcaslicer.com/app/plugins/shared-plugins/52180bdf-3492-4c00-88e5-7cd824251e01 and connected to victorFernande/orca-crochet-generator. ORCACLOUD_PLUGIN_ID contains that UUID. Never reuse another Studio's UUID or upload 1.4.0 again.
+
+1.4.1 removes the embedded SDK substitute from plugin_main.py. Runtime code must import the real orca SDK; offline entry points inject tests/sdk_test_support.py explicitly. Never put test SDK namespaces back into the distributed runtime. See docs/SECURITY_SDK_1.4.1.md for the finding, rationale, unchanged native behavior and verification scope. Tests: 89 plugin + 15 publisher, build/smoke without installation and Chromium page/dock in ten languages passed locally. Native project and installation were preserved.
+
+The notes below describe the initial preparation and its environment at that time.
+
+---
 # AI handoff — publication preparation, 2026-11-26
 
 Current functional baseline: 1.4.0. The user reports Crochet Studio working. This publication pass preserves runtime source and the simplified interface; the package description is updated to describe the current workflow.

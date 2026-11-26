@@ -4,6 +4,9 @@ PEP 723 bundling, and WebView2 capability IPC roundtrips.
 
 from __future__ import annotations
 
+from sdk_test_support import install_test_sdk
+install_test_sdk()
+
 import json
 import os
 import shutil

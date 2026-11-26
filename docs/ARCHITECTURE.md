@@ -18,3 +18,9 @@
 Startup does not capture a project. Import first catalogs the active plate without loading all geometry. A selected logical instance is imported with its parts. Surface selection changes only the highlight. Preview computes once, and Apply reuses the approved result after a source check.
 
 Page and dock share the same pipeline. Offline tests substitute the host SDK; they do not establish compatibility with every native OrcaSlicer build or physical printer. Legacy internal generator code is retained for compatibility and tests but is not exposed by the current UI.
+
+Since 1.4.1, `plugin_main.py` imports the native SDK directly. A missing SDK raises
+an import error instead of constructing `orca.host` or plugin namespaces. Offline
+test entry points explicitly inject a test-only module; source, script and wheel
+all use the same unchanged host path. The substitute is excluded from release
+artifacts. See [SDK boundary review](SECURITY_SDK_1.4.1.md).

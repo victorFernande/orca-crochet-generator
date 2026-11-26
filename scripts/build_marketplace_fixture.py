@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'tests'))
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 for tag in (f'cp{sys.version_info.major}{sys.version_info.minor}', 'cp312'):
     packages = Path(os.environ.get('APPDATA', '')) / 'OrcaSlicer/python/packages' / tag
     if packages.is_dir():

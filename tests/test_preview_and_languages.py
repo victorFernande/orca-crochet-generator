@@ -1,4 +1,7 @@
 """Async preview cancellation, approved-mesh reuse, and offline localization."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 import os
 from pathlib import Path
 import re

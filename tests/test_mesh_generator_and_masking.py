@@ -4,6 +4,9 @@ and selective AMS color slot vertex masking with feathering.
 
 from __future__ import annotations
 
+from sdk_test_support import install_test_sdk
+install_test_sdk()
+
 import os
 import sys
 import unittest

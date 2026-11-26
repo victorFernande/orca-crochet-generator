@@ -1,6 +1,8 @@
 # Publicação — padrão Orca Box Studio
 
-Destino: **victorFernande/orca-crochet-generator**, público, branch main, licença MIT. Distribuição inicial: **v1.4.0**. Esta ficha do OrcaCloud deve ser criada do zero.
+Destino: **victorFernande/orca-crochet-generator**, público, branch main, licença MIT. Distribuição inicial preservada: **v1.4.0**. Correção do SDK: **v1.4.1**.
+
+A ficha própria já foi criada: https://cloud.orcaslicer.com/app/plugins/shared-plugins/52180bdf-3492-4c00-88e5-7cd824251e01. Está conectada ao repositório, e ORCACLOUD_PLUGIN_ID contém `52180bdf-3492-4c00-88e5-7cd824251e01`. Não criar outra ficha e não reenviar 1.4.0; publicar as atualizações de versão superior pelo workflow existente. As instruções de primeiro cadastro abaixo são referência histórica.
 
 ## GitHub
 

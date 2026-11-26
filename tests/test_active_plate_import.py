@@ -1,4 +1,7 @@
 """Manual capture and strict isolation of the chosen active editing plate."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 import io
 import os
 from pathlib import Path

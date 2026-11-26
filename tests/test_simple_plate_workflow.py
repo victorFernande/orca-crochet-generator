@@ -1,4 +1,7 @@
 """Contracts for the requested plate/surface workflow; no real host mutations."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 import base64
 import io
 from pathlib import Path

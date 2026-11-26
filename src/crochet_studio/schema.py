@@ -11,7 +11,7 @@ import copy
 import math
 from typing import Any
 
-SCHEMA_VERSION: str = "1.4.0"
+SCHEMA_VERSION: str = "1.4.1"
 
 VALID_STUDIO_MODES: frozenset[str] = frozenset({"generator", "modifier"})
 VALID_STITCH_TYPES: frozenset[str] = frozenset({"amigurumi", "jersey", "cable", "basketweave"})

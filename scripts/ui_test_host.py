@@ -10,6 +10,9 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 sys.dont_write_bytecode = True
 for tag in (f'cp{sys.version_info.major}{sys.version_info.minor}', 'cp312'):
     path=Path(os.environ.get('APPDATA',''))/'OrcaSlicer/python/packages'/tag

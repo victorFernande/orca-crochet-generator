@@ -6,7 +6,7 @@
 # name = "Orca Crochet Studio"
 # description = "Apply a crochet-inspired relief to selected surfaces of an active-plate object, with explicit preview and preserved material colors."
 # author = "Orca Crochet Studio"
-# version = "1.4.0"
+# version = "1.4.1"
 # ///
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ import copy
 import math
 from typing import Any
 
-SCHEMA_VERSION: str = "1.4.0"
+SCHEMA_VERSION: str = "1.4.1"
 
 VALID_STUDIO_MODES: frozenset[str] = frozenset({"generator", "modifier"})
 VALID_STITCH_TYPES: frozenset[str] = frozenset({"amigurumi", "jersey", "cable", "basketweave"})
@@ -2159,7 +2159,7 @@ def write_binary_stl(filepath: Path | str, meshes: MeshData | Sequence[MeshData]
     total_triangles = sum(m.face_count for m in mesh_list)
 
     # 80-byte header
-    header_str = f"Orca Crochet Studio Binary STL (v1.4.0, {total_triangles} triangles)"
+    header_str = f"Orca Crochet Studio Binary STL (v1.4.1, {total_triangles} triangles)"
     header_bytes = header_str.encode("ascii", errors="replace")[:80].ljust(80, b"\x00")
 
     dtype_record = np.dtype(
@@ -2956,7 +2956,7 @@ html body[data-mode],body[data-mode] .app{background:#16191e!important;color:#f3
 .object-picker{margin-top:18px}.object-picker label{font-size:14px;letter-spacing:0;margin-bottom:8px}.object-picker select{font-size:13px}
 label{display:block;color:var(--text)!important;font-size:21px;line-height:1.25;font-weight:500;margin:0 0 15px;letter-spacing:-.35px}select{width:100%;padding:10px 34px 10px 12px;border:1px solid #52616e;background:#202831;color:var(--text)}.help{color:var(--muted);font-size:13px;margin:12px 0 0}.selection-note{color:var(--teal);font-size:13px;min-height:20px;margin-top:12px}.apply-block{margin-top:auto;padding-top:32px;border-top:1px solid var(--line)}.apply-button{width:100%;background:var(--teal);border:1px solid var(--teal);color:#102a25;font-weight:700;min-height:52px}.apply-button:hover:not(:disabled){background:#82f1d9}.apply-note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.55}.preview-button{width:100%;margin-top:12px;background:transparent;border:1px solid var(--teal);color:var(--teal);font-weight:600}.preview-button:hover:not(:disabled){background:#234238}.preview-progress{margin-top:14px;color:var(--muted);font-size:12px}.preview-progress progress{display:block;width:100%;height:6px;margin:8px 0;accent-color:var(--teal)}.preview-progress p{margin:0}.status{min-height:24px;color:var(--muted);font-size:13px}.status[data-kind="error"]{color:#ffb2a7}[hidden]{display:none!important}
 @media(max-width:760px){.app{padding:20px;gap:18px}.workspace{grid-template-columns:1fr;gap:20px;min-height:0}.viewer{min-height:400px}.controls{padding:0;gap:20px}.apply-block{padding-top:20px;margin-top:0}.brand-icon{width:46px;height:46px}.brand h1{font-size:21px}.brand{flex-wrap:wrap}.header-tools{gap:8px}.version{display:none}}body[data-mode="dock"] .app{padding:16px;gap:18px}body[data-mode="dock"] .workspace{grid-template-columns:1fr;gap:18px}body[data-mode="dock"] .viewer{min-height:340px}body[data-mode="dock"] .controls{padding:0;gap:18px}body[data-mode="dock"] .apply-block{padding-top:18px}body[data-mode="dock"] .version{display:none}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body data-mode="''' + mode + '''"><main class="app"><header class="brand"><div class="brand-icon" aria-hidden="true">''' + ICON_SVG_CONTENT + '''</div><div><h1>Crochê Studio</h1><p data-i18n="tagline">Do seu modelo, direto da bandeja.</p></div><div class="header-tools"><select id="language-select" data-i18n-aria="language_label" aria-label="Idioma"></select><span class="version">1.4.0</span></div></header>
+</style></head><body data-mode="''' + mode + '''"><main class="app"><header class="brand"><div class="brand-icon" aria-hidden="true">''' + ICON_SVG_CONTENT + '''</div><div><h1>Crochê Studio</h1><p data-i18n="tagline">Do seu modelo, direto da bandeja.</p></div><div class="header-tools"><select id="language-select" data-i18n-aria="language_label" aria-label="Idioma"></select><span class="version">1.4.1</span></div></header>
 <div class="workspace"><section class="viewer" data-i18n-aria="viewer_label" aria-label="Prévia e seleção da superfície"><canvas id="gl-canvas" data-i18n-aria="canvas_label" aria-label="Clique em uma superfície para selecionar; arraste para girar" tabindex="0"></canvas><div class="viewer-head"><span class="model-name" id="model-name">Seu modelo</span><span class="viewer-state" id="viewer-state"></span></div><div class="empty" id="preview-empty"><svg viewBox="0 0 120 90" fill="none" aria-hidden="true"><path d="M12 58 60 32l48 26-48 26-48-26Z" stroke="currentColor" stroke-width="1.5"/><path d="m29 57 31 17 31-17M60 8v34m-10-10 10 10 10-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 data-i18n="empty_title">Comece com a sua bandeja</h2><p id="empty-help" data-i18n="empty_help">O modelo aberto no OrcaSlicer aparecerá aqui para você escolher a superfície.</p></div><div class="viewer-hint" id="viewer-hint" data-i18n="viewer_hint" hidden>Clique para selecionar · arraste para girar · role para aproximar</div></section>
 <aside class="controls" data-i18n-aria="controls_label" aria-label="Aplicar crochê"><div><p class="step-label"><span class="step-number">01</span><span data-i18n="step_model">Modelo do OrcaSlicer</span></p><button class="import-button" id="btn-import-plate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true"><path d="m3 15 9 5 9-5-9-5-9 5ZM12 2v10m-4-4 4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="import-label">Importar da bandeja</span></button><p class="help" data-i18n="plate_import_help">Importa somente a bandeja ativa do OrcaSlicer.</p><div id="object-picker" class="object-picker" hidden><label for="object-select" data-i18n="object_question">Qual objeto importar?</label><select id="object-select"><option value="" disabled>Escolha um objeto</option></select><p class="help" data-i18n="object_help">Ao escolher, só esse objeto será carregado.</p></div></div><div><p class="step-label"><span class="step-number">02</span><span data-i18n="step_surface">Onde aplicar</span></p><label for="surface-select" data-i18n="surface_question">Qual superfície recebe o crochê?</label><select id="surface-select" disabled><option value="">Selecione no modelo</option></select><p class="help" data-i18n="surface_pick_help">Clique na superfície da prévia ou escolha na lista.</p><div id="selection-note" class="selection-note"></div><button class="preview-button" id="btn-preview" type="button" disabled>Preview</button><div id="preview-progress" class="preview-progress" role="status" aria-live="polite" hidden><span data-i18n="progress_label">Carregando prévia</span><progress data-i18n-aria="progress_label" aria-label="Carregando prévia"></progress><p id="preview-phase"></p></div></div><div class="apply-block"><button class="apply-button" id="btn-apply" type="button" disabled>Aplicar crochê</button><p class="apply-note" data-i18n="apply_note">Uma versão com crochê será adicionada à bandeja, preservando seu original.</p></div></aside></div><div class="status" id="status-message" role="status" aria-live="polite">Pronto para importar o modelo da bandeja.</div></main><script>
 let currentParams = ''' + _safe_json(DEFAULT_PARAMS) + ''';
@@ -3016,77 +3016,8 @@ import weakref
 from pathlib import Path
 from typing import Any
 
-# Embedded fallback for pybind11 C++ `orca` module when run in tests or standalone
-try:
-    import orca  # type: ignore[import-untyped]
-except ImportError:
-    import types
-
-    orca = types.ModuleType("orca")
-    orca.pages = types.ModuleType("orca.pages")
-    orca.script = types.ModuleType("orca.script")
-    orca.host = types.ModuleType("orca.host")
-    orca.host.ui = types.ModuleType("orca.host.ui")
-    orca.host.preset = types.ModuleType("orca.host.preset")
-    orca.host.preset.process = types.ModuleType("orca.host.preset.process")
-    orca.host.plugin = types.ModuleType("orca.host.plugin")
-    orca.host.plugin.storage = lambda: str(_orca_user_config_root() / "orca_plugins" / "plugin_data" / "orca_crochet_generator")
-    orca.plugin = types.ModuleType("orca.plugin")
-
-    class _PluginType:
-        Pages = "Pages"
-        Script = "Script"
-        Unknown = "Unknown"
-
-    orca.plugin.PluginType = _PluginType
-
-    class _OrcaBase:
-        def register_capabilities(self) -> None:
-            pass
-
-    orca.base = _OrcaBase
-
-    class _PythonPluginBase:
-        def get_name(self) -> str:
-            return "PluginBase"
-
-        def get_type(self) -> str:
-            return _PluginType.Unknown
-
-        def on_load(self) -> None:
-            pass
-
-        def on_unload(self) -> None:
-            pass
-
-    class _PagesPluginCapabilityBase(_PythonPluginBase):
-        def get_type(self) -> str:
-            return _PluginType.Pages
-
-        def get_ui(self) -> str:
-            return "<html></html>"
-
-        def get_icon(self) -> str:
-            return ""
-
-        def on_message(self, data: Any) -> None:
-            pass
-
-        def post_message(self, data: Any) -> None:
-            pass
-
-    class _ScriptPluginCapabilityBase(_PythonPluginBase):
-        def get_type(self) -> str:
-            return _PluginType.Script
-
-        def execute(self) -> Any:
-            pass
-
-    orca.pages.PagesPluginCapabilityBase = _PagesPluginCapabilityBase
-    orca.script.ScriptPluginCapabilityBase = _ScriptPluginCapabilityBase
-    orca.plugin = lambda cls: cls
-    orca.register_capability = lambda cap_cls: None
-    orca.request_permissions = lambda **kwargs: None
+# The host owns its SDK. Offline checks inject their test double explicitly.
+import orca  # type: ignore[import-untyped]
 
 pass  # [bundled] resolved intra-package import
 pass  # [bundled] resolved intra-package import
@@ -3479,7 +3410,7 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
         return get_studio_html(mode="page")
 
     def get_default_config(self) -> dict[str, Any]:
-        return {"version": "1.4.0"}
+        return {"version": "1.4.1"}
 
     @staticmethod
     def _build_import_summary(imported: list[Any], filename: str) -> dict[str, Any]:

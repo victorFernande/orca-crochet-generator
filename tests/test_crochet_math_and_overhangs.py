@@ -4,6 +4,9 @@ and FDM support-free overhang angle slope clamping.
 
 from __future__ import annotations
 
+from sdk_test_support import install_test_sdk
+install_test_sdk()
+
 import os
 import math
 import sys

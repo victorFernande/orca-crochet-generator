@@ -445,6 +445,7 @@ def install_plugin(bundle_path: Path) -> Path:
 
 def verify_bundle_smoke(bundle_path: Path) -> None:
     import importlib.util
+    from contextlib import ExitStack
 
     meta = extract_pep723_toml(bundle_path.read_text(encoding="utf-8"))
     plugin_meta = meta.get("tool", {}).get("orcaslicer", {}).get("plugin", {})
@@ -457,7 +458,18 @@ def verify_bundle_smoke(bundle_path: Path) -> None:
         if cand_pkg.is_dir() and str(cand_pkg) not in sys.path:
             sys.path.insert(0, str(cand_pkg))
 
-    with tempfile.TemporaryDirectory(prefix="orca_crochet_smoke_") as tmp_dir:
+    # The native SDK is required by the distribution; only this offline check
+    # supplies a substitute, from tests rather than the shipped runtime.
+    fixture_spec = importlib.util.spec_from_file_location(
+        'crochet_smoke_sdk', PROJECT_ROOT / 'tests' / 'sdk_test_support.py')
+    if fixture_spec is None or fixture_spec.loader is None:
+        raise RuntimeError('Offline SDK fixture is unavailable')
+    fixture = importlib.util.module_from_spec(fixture_spec)
+    fixture_spec.loader.exec_module(fixture)
+
+    with ExitStack() as offline:
+        offline.enter_context(fixture.isolated_test_sdk())
+        tmp_dir = offline.enter_context(tempfile.TemporaryDirectory(prefix="orca_crochet_smoke_"))
         standalone_py = Path(tmp_dir) / "orca_crochet_generator.py"
         shutil.copyfile(bundle_path, standalone_py)
 

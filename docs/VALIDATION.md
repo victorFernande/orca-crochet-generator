@@ -1,4 +1,14 @@
-# Verification — 2026-11-26
+# Verification — SDK boundary 1.4.1, 2026-11-26
+
+- 89 plugin tests passed (84 existing and five SDK-boundary regressions); 15 publisher tests passed.
+- Universal script, wheel and smoke verification passed without installation, Python 3.12.12.
+- Chromium/WebGL page and dock passed in ten languages: three buttons, conditional object chooser, active plate/object isolation, explicit Preview, cancellation, approved copy, supported colors retained, no page errors.
+- Structural comparison against 7a882e152583b66f3443618bce17a6f8e8543672 confirmed ten unchanged top-level controller definitions after version normalization. Other runtime edits only update version labels.
+- Test SDK helper excluded from both distributions; missing SDK fails explicitly and supplied SDK namespaces remain intact.
+- Open native project, installed plugin and approved screenshot assets were not changed during verification. No physical printing was performed.
+- GitHub CI and the OrcaCloud classification must be confirmed after publishing 1.4.1; local tests do not predict a scanner rating.
+
+## Initial 1.4.0 preparation (historical)
 
 | Check | Result |
 | --- | --- |

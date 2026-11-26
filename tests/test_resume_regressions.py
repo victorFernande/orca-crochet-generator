@@ -1,6 +1,9 @@
 """Regressões encontradas ao retomar o estado deixado pela outra IA."""
 from __future__ import annotations
 
+from sdk_test_support import install_test_sdk
+install_test_sdk()
+
 import io
 import json
 from pathlib import Path

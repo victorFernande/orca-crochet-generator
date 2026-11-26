@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 — 2026-11-26
+
+- Removed the embedded test SDK from the distributed runtime. The plugin imports the native OrcaSlicer SDK directly; offline tests and build checks explicitly supply their own substitute from tests/.
+- Added regressions for missing SDK, unchanged host namespaces, safe offline injection and exclusion of test substitutes from scripts and wheels.
+- Preserved native import, object/surface selection, Preview/Apply, geometry, colors, background workers and all ten languages. Runtime changes outside SDK loading are version labels only.
+- The existing Crochet Studio listing and UUID remain the publication target. The 1.4.0 release is preserved.
+
 ## 1.4.0 — first public distribution prepared 2026-11-26
 
 - Current workflow: explicit active-plate import, one-object choice when needed, surface selection, Preview and Apply approved copy.

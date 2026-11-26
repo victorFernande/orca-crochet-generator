@@ -1,4 +1,7 @@
 """Choose one native build instance before reading meshes; retain all its parts."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 import io
 import os
 from pathlib import Path

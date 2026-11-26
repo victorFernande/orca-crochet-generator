@@ -1,4 +1,7 @@
 """Geometric contracts for subtle relief on the user's imported model."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 from pathlib import Path
 import base64
 import sys

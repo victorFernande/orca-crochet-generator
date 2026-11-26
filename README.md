@@ -22,7 +22,7 @@ The current interface has three action buttons. The fixed Amigurumi-inspired fin
 
 Use an OrcaSlicer build with the Python plugin SDK used by 2.5.1+; Python 3.12+ and NumPy 1.26+ are required. Download `orca_crochet_generator_any.py` from [Releases](https://github.com/victorFernande/orca-crochet-generator/releases), then import and activate it through **File → Plugins**. The universal script is the OrcaCloud upload file. A wheel is also supplied for development.
 
-OrcaCloud listing setup is documented in [Publishing](docs/PUBLISHING.md). A prepared listing is not evidence that a marketplace entry is live.
+The public [OrcaCloud listing](https://cloud.orcaslicer.com/app/plugins/shared-plugins/52180bdf-3492-4c00-88e5-7cd824251e01) is connected to this repository. Release publishing is documented in [Publishing](docs/PUBLISHING.md).
 
 ## Use
 
@@ -49,6 +49,8 @@ node scripts/check_workflow.cjs
 ```
 
 Browser checks use Playwright and Chromium as development tools. See [Contributing](CONTRIBUTING.md), [Architecture](docs/ARCHITECTURE.md) and [AI handoff](docs/HANDOFF_IA.md). Verification uses isolated host substitutes and does not install the plugin or touch an open native project.
+
+The distributed plugin requires the native `orca` SDK and never constructs a replacement SDK. Offline tests supply their own substitute from `tests/`; it is excluded from both scripts and wheels. See the [1.4.1 SDK boundary review](docs/SECURITY_SDK_1.4.1.md).
 
 Tagged commits run tests on Windows, Linux and macOS and create a draft GitHub release. Publication to OrcaCloud uses GitHub OIDC after the new listing has been connected; see [Publishing](docs/PUBLISHING.md).
 

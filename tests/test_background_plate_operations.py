@@ -1,4 +1,7 @@
 """Main-thread SDK boundaries and nonblocking heavy plate operations."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 import os
 import sys
 from pathlib import Path

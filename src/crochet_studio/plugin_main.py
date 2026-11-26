@@ -22,77 +22,8 @@ import weakref
 from pathlib import Path
 from typing import Any
 
-# Embedded fallback for pybind11 C++ `orca` module when run in tests or standalone
-try:
-    import orca  # type: ignore[import-untyped]
-except ImportError:
-    import types
-
-    orca = types.ModuleType("orca")
-    orca.pages = types.ModuleType("orca.pages")
-    orca.script = types.ModuleType("orca.script")
-    orca.host = types.ModuleType("orca.host")
-    orca.host.ui = types.ModuleType("orca.host.ui")
-    orca.host.preset = types.ModuleType("orca.host.preset")
-    orca.host.preset.process = types.ModuleType("orca.host.preset.process")
-    orca.host.plugin = types.ModuleType("orca.host.plugin")
-    orca.host.plugin.storage = lambda: str(_orca_user_config_root() / "orca_plugins" / "plugin_data" / "orca_crochet_generator")
-    orca.plugin = types.ModuleType("orca.plugin")
-
-    class _PluginType:
-        Pages = "Pages"
-        Script = "Script"
-        Unknown = "Unknown"
-
-    orca.plugin.PluginType = _PluginType
-
-    class _OrcaBase:
-        def register_capabilities(self) -> None:
-            pass
-
-    orca.base = _OrcaBase
-
-    class _PythonPluginBase:
-        def get_name(self) -> str:
-            return "PluginBase"
-
-        def get_type(self) -> str:
-            return _PluginType.Unknown
-
-        def on_load(self) -> None:
-            pass
-
-        def on_unload(self) -> None:
-            pass
-
-    class _PagesPluginCapabilityBase(_PythonPluginBase):
-        def get_type(self) -> str:
-            return _PluginType.Pages
-
-        def get_ui(self) -> str:
-            return "<html></html>"
-
-        def get_icon(self) -> str:
-            return ""
-
-        def on_message(self, data: Any) -> None:
-            pass
-
-        def post_message(self, data: Any) -> None:
-            pass
-
-    class _ScriptPluginCapabilityBase(_PythonPluginBase):
-        def get_type(self) -> str:
-            return _PluginType.Script
-
-        def execute(self) -> Any:
-            pass
-
-    orca.pages.PagesPluginCapabilityBase = _PagesPluginCapabilityBase
-    orca.script.ScriptPluginCapabilityBase = _ScriptPluginCapabilityBase
-    orca.plugin = lambda cls: cls
-    orca.register_capability = lambda cap_cls: None
-    orca.request_permissions = lambda **kwargs: None
+# The host owns its SDK. Offline checks inject their test double explicitly.
+import orca  # type: ignore[import-untyped]
 
 from .exporters import sanitize_filename, write_binary_stl, write_orca_3mf
 from .mesh_generator import collect_target_meshes
@@ -492,7 +423,7 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
         return get_studio_html(mode="page")
 
     def get_default_config(self) -> dict[str, Any]:
-        return {"version": "1.4.0"}
+        return {"version": "1.4.1"}
 
     @staticmethod
     def _build_import_summary(imported: list[Any], filename: str) -> dict[str, Any]:

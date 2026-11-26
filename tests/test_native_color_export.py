@@ -1,4 +1,7 @@
 """Check the Orca paint contract, rather than only our own core-3MF reader."""
+
+from sdk_test_support import install_test_sdk
+install_test_sdk()
 from pathlib import Path
 import io
 import json
