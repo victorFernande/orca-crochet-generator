@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "orca-crochet-generator"
-version = "1.4.2"
+version = "1.5.0"
 description = "Apply a crochet-inspired relief to selected surfaces of an active-plate object, with explicit preview and preserved material colors."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,4 +26,4 @@ crochet_studio = ["icon.svg", "locales/*.json"]
 name = "Orca Crochet Studio"
 description = "Apply a crochet-inspired relief to selected surfaces of an active-plate object, with explicit preview and preserved material colors."
 author = "Orca Crochet Studio"
-version = "1.4.2"
+version = "1.5.0"

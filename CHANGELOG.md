@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 — 2026-12-01
+
+### Português
+
+- Controle de intensidade do crochê de 0 a 100%, na página e no painel lateral, nos dez idiomas. 100% mantém o acabamento anterior; 0% preserva a geometria original. Alterar intensidade exige novo Preview antes de Aplicar.
+- Coordenadas float32 preservadas exatamente no retorno local do 3MF e na transferência da prévia, sem arredondamento fixo que possa colapsar detalhes pequenos. Mantidos cores, materiais, partes e perfis.
+- A distorção visual relatada por um usuário ainda precisa ser reproduzida com o modelo afetado; esta melhoria de precisão não comprova a resolução daquele caso.
+
+### English
+
+- Added a 0–100% crochet intensity control to page and dock in all ten languages. 100% preserves the previous finish; 0% keeps original geometry. Changing intensity requires a new Preview before Apply.
+- Preserved float32 coordinates exactly through local 3MF round-trips and preview transfer, avoiding fixed rounding that can collapse tiny features. Colors, materials, parts and profiles remain preserved.
+- A user's reported visible distortion still needs reproduction with the affected model; this precision improvement does not establish that case as fixed.
+
 ## 1.4.2 — 2026-12-01
 
 ### Português

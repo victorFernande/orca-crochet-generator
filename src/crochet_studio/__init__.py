@@ -32,7 +32,7 @@ from .plugin_main import (
     OrcaCrochetStudioPlugin,
 )
 
-__version__ = "1.4.2"
+__version__ = "1.5.0"
 
 _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "MeshData": (".mesh_generator", "MeshData"),

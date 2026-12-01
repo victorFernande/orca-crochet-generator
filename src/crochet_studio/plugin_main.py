@@ -446,7 +446,7 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
         return get_studio_html(mode="page")
 
     def get_default_config(self) -> dict[str, Any]:
-        return {"version": "1.4.2"}
+        return {"version": "1.5.0"}
 
     @staticmethod
     def _build_import_summary(imported: list[Any], filename: str) -> dict[str, Any]:

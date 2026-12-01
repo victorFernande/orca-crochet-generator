@@ -127,6 +127,40 @@ class TestIntensity(unittest.TestCase):
                     if asynchronous:
                         capture.assert_not_called()
 
+    def test_both_apply_paths_reuse_approved_zero_and_subtle_meshes(self):
+        for asynchronous in [False, True]:
+            for intensity in [0, 20]:
+                with self.subTest(asynchronous=asynchronous, intensity=intensity), \
+                     tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, APPDATA=folder):
+                    source = wall()
+                    approved = [source]
+                    cap = CrochetStudioPageCapability()
+                    cap._imported_parts = [source]
+                    cap._surface_catalog = [{'id': 3}]
+                    cap._plate_origin = {'digest': 'same', 'plate_index': 0}
+                    cap._preview_jobs = PreviewJobs(lambda *a, **kw: approved,
+                                                   lambda m, r: {'type': 'mesh_preview', 'request_id': r})
+                    cap._preview_jobs.start(7, {'selected_surface_ids': [3], 'crochet_intensity': intensity}, approved, True)
+                    wait_for_preview(cap._preview_jobs, 7)
+                    messages = []
+                    cap.post_message = messages.append
+                    with patch('crochet_studio.plugin_main.capture_plate_snapshot', return_value={'snapshot': Path('backup.3mf')}), \
+                         patch.object(cap, '_validate_plate_origin'), \
+                         patch('crochet_studio.plugin_main.write_orca_3mf') as write, \
+                         patch('crochet_studio.plugin_main.dispatch_files_to_plater', return_value=(True, 'ok')) as dispatch, \
+                         patch('crochet_studio.plugin_main.build_studio_meshes') as recalculate:
+                        cap.on_message({'type': 'apply_to_plate', 'async': asynchronous, 'operation_id': 8,
+                                        'preview_request_id': 7, 'surface_ids': [3], 'crochet_intensity': intensity})
+                        deadline = time.monotonic() + 3
+                        while asynchronous and not any(m.get('action') == 'apply_to_plate' and 'ok' in m for m in messages):
+                            self.assertLess(time.monotonic(), deadline)
+                            time.sleep(.005)
+                            cap.on_message({'type': 'operation_status', 'operation_id': 8})
+                        self.assertTrue(messages[-1]['ok'])
+                        self.assertIs(write.call_args.args[1], approved)
+                        dispatch.assert_called_once()
+                        recalculate.assert_not_called()
+
 
 if __name__ == '__main__':
     unittest.main()

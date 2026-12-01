@@ -42,7 +42,9 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    await page.addStyleTag({content:'html,body{background:#fff!important;color:#222!important}select{background:#fff!important;color:#111!important}h1,label{color:#222}'});
    const contrast=await page.evaluate(()=>[document.body,document.querySelector('.app'),document.getElementById('surface-select'),document.getElementById('language-select')].map(el=>getComputedStyle(el).backgroundColor));
    assert.deepEqual(contrast,['rgb(22, 25, 30)','rgb(22, 25, 30)','rgb(32, 40, 49)','rgb(32, 40, 49)']);
-   assert.equal(await page.locator('button:visible').count(),3);assert.equal(await page.locator('select').count(),3);assert.equal(await page.locator('input').count(),0);
+   assert.equal(await page.locator('button:visible').count(),3);assert.equal(await page.locator('select').count(),3);assert.equal(await page.locator('input').count(),1);
+   const intensity=page.getByRole('slider');
+   assert.equal(await intensity.count(),1);assert.equal(await intensity.inputValue(),'100');
    assert.equal(await page.locator('#language-select option').count(),10);
    assert.equal(await page.locator('#btn-apply').isEnabled(),false);assert.equal(await page.locator('#btn-preview').isEnabled(),false);
    assert.equal(await page.locator('#model-name').innerText(),'Parte_A · Bandeja 1');
@@ -57,6 +59,11 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    assert.equal(await page.locator('#preview-progress').isVisible(),false);
    assert.equal(await page.evaluate(()=>lastGeometry===originalGeometry),true);
    assert.equal(await page.evaluate(()=>window.sent.filter(m=>m.type==='preview').length),before,'Selection started geometry work');
+   await intensity.press('Home');assert.equal(await intensity.inputValue(),'0');
+   for(let i=0;i<20;i++)await intensity.press('ArrowRight');
+   assert.equal(await intensity.inputValue(),'20');
+   assert.equal(await page.locator('#intensity-value').innerText(),'20%');
+   assert.equal(await page.evaluate(()=>window.sent.filter(m=>m.type==='preview').length),before,'Intensity change started geometry work');
    await page.screenshot({path:path.join(root,'test-output',mode+'-selected.png'),fullPage:true});
    await page.locator('#btn-preview').click();
    assert.equal(await page.locator('#preview-progress').isVisible(),true);
@@ -64,6 +71,7 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    assert.equal(await page.locator('#btn-apply').isEnabled(),false);
    await page.screenshot({path:path.join(root,'test-output',mode+'-loading.png'),fullPage:true});
    await page.waitForFunction(()=>currentApplyCrochet()&&!previewPending,{},{timeout:120000});
+   assert.equal(await page.evaluate(()=>window.sent.filter(m=>m.type==='preview'&&m.apply_crochet).at(-1).params.crochet_intensity),20);
    assert.equal(await page.locator('#preview-progress').isVisible(),false);
    assert.equal(await page.locator('#btn-apply').isEnabled(),true);
    assert.equal(await page.evaluate(()=>gl.getError()),0);
@@ -80,8 +88,10 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
     await page.selectOption('#language-select',code);
     await page.waitForFunction(code=>language===code&&document.documentElement.lang===code,code);
     const state=await page.evaluate(()=>({translated:[...document.querySelectorAll('[data-i18n]')].every(el=>el.textContent===t(el.dataset.i18n)),
-     kept:lastGeometry===window.approvedGeometry&&requestId===window.approvedId&&currentApplyCrochet(),overflow:document.documentElement.scrollWidth>innerWidth}));
+     kept:lastGeometry===window.approvedGeometry&&requestId===window.approvedId&&currentApplyCrochet()&&currentParams.crochet_intensity===20,overflow:document.documentElement.scrollWidth>innerWidth}));
     assert.ok(state.translated,code);assert.ok(state.kept,'Language switch invalidated preview');assert.equal(state.overflow,false,'Overflow in '+code);
+    assert.equal(await page.getByRole('slider',{name:await page.evaluate(()=>t('intensity_label')),exact:true}).count(),1);
+    assert.equal(await intensity.inputValue(),'20');
     await page.screenshot({path:path.join(root,'test-output',mode+'-locale-'+code+'.png'),fullPage:true});
    }
    assert.equal(await page.evaluate(()=>window.sent.filter(m=>m.type==='preview').length),before+1,'Language switch calculated geometry');
@@ -92,10 +102,12 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    assert.equal(await page.locator('#btn-apply').isEnabled(),false);
    await page.selectOption('#surface-select',String(hit.id));
    assert.equal(await page.evaluate(()=>window.sent.filter(m=>m.type==='preview').length),before+1,'Reselection calculated geometry');
-   // Cancel an in-flight preview by changing selection; stale completion cannot return.
-   await page.locator('#btn-preview').click();await page.selectOption('#surface-select','all');
+   // Intensity can cancel an in-flight preview; stale completion cannot return.
+   await page.locator('#btn-preview').click();await intensity.press('End');
+   assert.equal(await intensity.inputValue(),'100');
    assert.equal(await page.evaluate(()=>!previewPending&&!crochetCalculated&&lastGeometry===originalGeometry),true);
    assert.equal(await page.locator('#preview-progress').isVisible(),false);
+   await page.selectOption('#surface-select','all');
    await page.locator('#btn-preview').click();
    await page.waitForFunction(()=>currentApplyCrochet()&&!previewPending,{},{timeout:120000});
    await page.locator('#btn-apply').click();await page.waitForFunction(()=>applied&&!actionPending,{},{timeout:120000});
@@ -123,7 +135,7 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    await page.close();
   }
   assert.deepEqual(errors,[]);for(const file of exportedFiles)assert.ok(fs.existsSync(file)&&fs.statSync(file).size>84);
-  fs.writeFileSync(path.join(root,'test-output/ui-report.json'),JSON.stringify({status:'passed',modes:['page','dock'],exports:exportedFiles.length,errors,nativeHost:false,substitutePlateSdk:true,controls:{buttons:3,selects:3,objectSelectorConditional:true},gpuSurfacePicking:true,explicitPreview:true,cancellation:true,languages:10,previewColorsUnchangedBySelection:true,manualPlateImport:true,activePlateOnly:true,chosenObjectOnly:true,noMeshBeforeChoice:true,emptyPlateDoesNotFallback:true},null,2));
+  fs.writeFileSync(path.join(root,'test-output/ui-report.json'),JSON.stringify({status:'passed',modes:['page','dock'],exports:exportedFiles.length,errors,nativeHost:false,substitutePlateSdk:true,controls:{buttons:3,selects:3,intensitySliders:1,objectSelectorConditional:true},intensityKeyboardControl:true,intensityInvalidatesPreview:true,gpuSurfacePicking:true,explicitPreview:true,cancellation:true,languages:10,previewColorsUnchangedBySelection:true,manualPlateImport:true,activePlateOnly:true,chosenObjectOnly:true,noMeshBeforeChoice:true,emptyPlateDoesNotFallback:true},null,2));
   console.log('PASS: explicit Preview, progress, cancellation, approved mesh apply, all 10 languages preserve geometry; page/dock. Native SDK substituted.');
  }finally{if(browser)await browser.close();worker.stdin.end();worker.kill();}
 })().catch(e=>{console.error(e);worker.kill();process.exitCode=1;});
