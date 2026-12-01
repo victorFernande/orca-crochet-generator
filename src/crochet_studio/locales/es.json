@@ -72,6 +72,10 @@
     "object_number": "Objeto {number}",
     "refresh_objects": "Actualizar objetos",
     "error_object_changed": "El objeto o la bandeja cambió. Actualiza la lista y vuelve a elegir.",
-    "error_choose_object": "Elige un objeto de la lista antes de importar."
+    "error_choose_object": "Elige un objeto de la lista antes de importar.",
+    "intensity_label": "Intensidad del crochet",
+    "intensity_subtle": "Sutil",
+    "intensity_strong": "Marcado",
+    "intensity_help": "El 0% conserva la forma original. Cambia la intensidad y pulsa Vista previa."
   }
 }

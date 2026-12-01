@@ -72,6 +72,10 @@
     "object_number": "对象 {number}",
     "refresh_objects": "刷新对象列表",
     "error_object_changed": "对象或打印板已更改。请刷新列表并重新选择。",
-    "error_choose_object": "导入前请从列表中选择一个对象。"
+    "error_choose_object": "导入前请从列表中选择一个对象。",
+    "intensity_label": "钩织强度",
+    "intensity_subtle": "轻微",
+    "intensity_strong": "明显",
+    "intensity_help": "0% 保留原始形状。更改强度后，请点击预览。"
   }
 }

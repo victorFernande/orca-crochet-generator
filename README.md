@@ -16,7 +16,7 @@ Import the active plate, choose one object and its surface, calculate Preview, t
 - Applies the approved preview as a new copy after checking that the source object is still the same.
 - Offers page and dock views, with ten offline interface languages: Portuguese, English, Spanish, Italian, French, German, Japanese, Russian, Czech and Chinese.
 
-The current interface has three action buttons. The fixed Amigurumi-inspired finish uses a 2 mm yarn parameter and a 0.5 mm relief parameter. These describe the procedural finish, rather than physically interwoven strands.
+The interface has three action buttons and one **Crochet intensity** slider (0–100%). 100% keeps the previous Amigurumi-inspired finish, with a 2 mm yarn parameter and a 0.5 mm relief parameter; 20% scales relief to 0.1 mm and 0% preserves the original geometry. Stitch size stays fixed. These describe a procedural relief, rather than physically interwoven strands.
 
 ## Install
 
@@ -32,7 +32,7 @@ The public [OrcaCloud listing](https://cloud.orcaslicer.com/app/plugins/shared-p
 4. Press **Preview** and inspect the calculated geometry.
 5. Press **Apply** to add the approved copy to the plate. Review slicing before printing.
 
-The plugin opens empty. Opening it, reopening it or changing language does not import a project or calculate geometry. Changing a surface invalidates the previous preview.
+The plugin opens empty. Opening it, reopening it or changing language does not import a project or calculate geometry. Changing a surface or the intensity invalidates the previous preview; click Preview again before Apply. Changing language preserves the intensity and approved geometry. See [intensity and geometry fidelity](docs/INTENSITY_1.5.0.md).
 
 ![Select, preview and apply](assets/marketplace/02-simple-workflow-en.png)
 

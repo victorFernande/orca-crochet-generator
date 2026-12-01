@@ -88,7 +88,7 @@ def build_studio_meshes(params: dict[str, Any], imported: list[MeshData] | None 
         return collect_target_meshes(p)
     if not imported:
         raise ValueError("Importe um STL ou 3MF antes de aplicar a textura.")
-    if not apply_crochet:
+    if not apply_crochet or p['crochet_intensity'] == 0:
         return list(imported)
     selected_surfaces = p.get('selected_surface_ids')
     if selected_surfaces is not None:
@@ -101,7 +101,8 @@ def build_studio_meshes(params: dict[str, Any], imported: list[MeshData] | None 
     disabled_parts = set(p.get("disabled_part_indices", []))
     lo = min(float(m.vertices[:, 2].min()) for m in imported)
     hi = max(float(m.vertices[:, 2].max()) for m in imported)
-    texture_params = dict(p, height_mm=max(hi - lo, 1.))
+    texture_params = dict(p, height_mm=max(hi - lo, 1.),
+                          relief_depth_mm=p['relief_depth_mm'] * p['crochet_intensity'] / 100.)
     edge_target = max(.18, min(p["yarn_diameter_mm"] * .12, .5))
     selected = [i for i,m in enumerate(imported)
                 if i not in disabled_parts and np.any(np.isin(m.triangle_slots, list(active)) &
@@ -166,7 +167,7 @@ def mesh_preview(meshes: list[MeshData], request_id: int = 0) -> dict[str, Any]:
             if hasattr(m, 'surface_ids'):
                 item['surface_ids'] = base64.b64encode(np.asarray(m.surface_ids, dtype='<u4').tobytes()).decode('ascii')
         else:
-            item.update(vertices=np.round(vertices, 5).tolist(), faces=faces.tolist(),
+            item.update(vertices=vertices.tolist(), faces=faces.tolist(),
                         normals=np.round(normals, 5).tolist(), slots=m.triangle_slots.tolist())
             if hasattr(m, 'surface_ids'):
                 item['surface_ids'] = m.surface_ids.tolist()

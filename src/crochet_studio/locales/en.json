@@ -72,6 +72,10 @@
     "object_number": "Object {number}",
     "refresh_objects": "Refresh objects",
     "error_object_changed": "The object or plate changed. Refresh the list and choose again.",
-    "error_choose_object": "Choose an object from the list before importing."
+    "error_choose_object": "Choose an object from the list before importing.",
+    "intensity_label": "Crochet intensity",
+    "intensity_subtle": "Subtle",
+    "intensity_strong": "Pronounced",
+    "intensity_help": "0% keeps the original shape. Change the intensity, then click Preview."
   }
 }

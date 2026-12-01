@@ -11,7 +11,7 @@ import copy
 import math
 from typing import Any
 
-SCHEMA_VERSION: str = "1.4.2"
+SCHEMA_VERSION: str = "1.5.0"
 
 VALID_STUDIO_MODES: frozenset[str] = frozenset({"generator", "modifier"})
 VALID_STITCH_TYPES: frozenset[str] = frozenset({"amigurumi", "jersey", "cable", "basketweave"})
@@ -36,6 +36,7 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "stitch_density_u": 20,
     "stitch_density_v": 28,
     "relief_depth_mm": 0.5,
+    "crochet_intensity": 100,
     "rim_style": "rolled",
     "has_drainage_holes": False,
     "drainage_hole_dia_mm": 6.0,
@@ -63,6 +64,20 @@ def _clamp_int(val: int, min_val: int, max_val: int) -> int:
     return int(_clamp(float(val), float(min_val), float(max_val)))
 
 
+def _normalize_intensity(value: Any) -> int:
+    default = DEFAULT_PARAMS['crochet_intensity']
+    if isinstance(value, bool):
+        return default
+    # Clamp arbitrary-size JSON integers before the general float conversion.
+    if isinstance(value, int):
+        return max(0, min(100, value))
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return int(max(0., min(100., number))) if math.isfinite(number) else default
+
+
 def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
     """Sanitize and clamp parameters against strict 3D printing invariants."""
     p = copy.deepcopy(DEFAULT_PARAMS)
@@ -70,6 +85,7 @@ def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
         return p
 
     raw = dict(raw)
+    raw['crochet_intensity'] = _normalize_intensity(raw.get('crochet_intensity', p['crochet_intensity']))
     for key, default in p.items():
         if isinstance(default, (int, float)) and not isinstance(default, bool):
             try:
@@ -113,6 +129,7 @@ def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
     p["stitch_density_u"] = _clamp_int(int(raw.get("stitch_density_u", p["stitch_density_u"])), 8, 72)
     p["stitch_density_v"] = _clamp_int(int(raw.get("stitch_density_v", p["stitch_density_v"])), 8, 96)
     p["relief_depth_mm"] = round(_clamp(float(raw.get("relief_depth_mm", p["relief_depth_mm"])), 0.1, 5.0), 2)
+    p["crochet_intensity"] = _clamp_int(int(raw.get("crochet_intensity", p["crochet_intensity"])), 0, 100)
 
     p["has_drainage_holes"] = bool(raw.get("has_drainage_holes", p["has_drainage_holes"]))
     p["drainage_hole_dia_mm"] = round(_clamp(float(raw.get("drainage_hole_dia_mm", p["drainage_hole_dia_mm"])), 2.5, 14.0), 2)

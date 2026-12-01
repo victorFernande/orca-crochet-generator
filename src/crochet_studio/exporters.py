@@ -43,7 +43,7 @@ def write_binary_stl(filepath: Path | str, meshes: MeshData | Sequence[MeshData]
     total_triangles = sum(m.face_count for m in mesh_list)
 
     # 80-byte header
-    header_str = f"Orca Crochet Studio Binary STL (v1.4.2, {total_triangles} triangles)"
+    header_str = f"Orca Crochet Studio Binary STL (v1.5.0, {total_triangles} triangles)"
     header_bytes = header_str.encode("ascii", errors="replace")[:80].ljust(80, b"\x00")
 
     dtype_record = np.dtype(
@@ -164,8 +164,10 @@ def write_orca_3mf(
         model_lines.append(f'    <object id="{obj_id}" type="model" name="{clean_name}">')
         model_lines.append("      <mesh>")
         model_lines.append("        <vertices>")
+        # Nine significant digits round-trip every float32 coordinate, including
+        # tiny features that fixed decimal rounding can collapse into one point.
         for v in m.vertices:
-            model_lines.append(f'          <vertex x="{v[0]:.4f}" y="{v[1]:.4f}" z="{v[2]:.4f}"/>')
+            model_lines.append(f'          <vertex x="{v[0]:.9g}" y="{v[1]:.9g}" z="{v[2]:.9g}"/>')
         model_lines.append("        </vertices>")
         model_lines.append("        <triangles>")
         for face_index, f in enumerate(m.faces):

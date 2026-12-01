@@ -5,6 +5,7 @@ import threading
 from copy import deepcopy
 from .studio_engine import build_studio_meshes, mesh_preview
 from .background_jobs import GEOMETRY_LOCK
+from .schema import normalize_params
 
 
 class PreviewCancelled(Exception):
@@ -27,6 +28,7 @@ class PreviewJobs:
 
     def start(self, request_id, params, meshes, apply_crochet):
         params, meshes = deepcopy(params), list(meshes) if meshes is not None else None
+        params['crochet_intensity'] = normalize_params(params)['crochet_intensity']
         with self._lock:
             self._generation += 1
             generation = self._generation
@@ -75,11 +77,13 @@ class PreviewJobs:
                 return payload
             return {'type':'preview_progress','request_id':request_id,'state':job['state'],'phase':job['phase']}
 
-    def completed_meshes(self, request_id, surface_ids):
+    def completed_meshes(self, request_id, surface_ids, crochet_intensity=100):
+        intensity = normalize_params({'crochet_intensity': crochet_intensity})['crochet_intensity']
         with self._lock:
             job = self._job
             if (job is None or job['request_id'] != request_id or job['state'] != 'complete' or
                     not job['apply_crochet'] or
+                    job['params']['crochet_intensity'] != intensity or
                     sorted(job['params'].get('selected_surface_ids') or []) != sorted(surface_ids)):
                 return None
             return job['meshes']
