@@ -167,7 +167,7 @@ def mesh_preview(meshes: list[MeshData], request_id: int = 0) -> dict[str, Any]:
             if hasattr(m, 'surface_ids'):
                 item['surface_ids'] = base64.b64encode(np.asarray(m.surface_ids, dtype='<u4').tobytes()).decode('ascii')
         else:
-            item.update(vertices=np.round(vertices, 5).tolist(), faces=faces.tolist(),
+            item.update(vertices=vertices.tolist(), faces=faces.tolist(),
                         normals=np.round(normals, 5).tolist(), slots=m.triangle_slots.tolist())
             if hasattr(m, 'surface_ids'):
                 item['surface_ids'] = m.surface_ids.tolist()
