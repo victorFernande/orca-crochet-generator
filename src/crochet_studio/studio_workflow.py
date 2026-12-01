@@ -29,12 +29,23 @@ function onOperationProgress(msg){if(msg.operation_id!==operationId||(!importPen
  stopOperationPolling();if(msg.state==='cancelled'){if(importPending)finishImportError('error_generic');else{actionPending=false;showStatus('error_generic',{},true);refreshActionButtons();}return;}
  const id=operationId;operationTimer=setTimeout(()=>{if(id===operationId&&(importPending||actionPending))sendToHost({type:'operation_status',operation_id:id});},200);
 }
-function selectionSignature(){return [...selectedSurfaceIds].sort((a,b)=>a-b).join(',');}
+function currentIntensity(){const value=Number(currentParams.crochet_intensity??100);return Number.isFinite(value)?Math.max(0,Math.min(100,Math.round(value))):100;}
+function selectionSignature(){return [...selectedSurfaceIds].sort((a,b)=>a-b).join(',')+':'+currentIntensity();}
+function setIntensity(value){if(!originalGeometry||importPending||actionPending||applied)return;
+ const number=Number(value);if(!Number.isFinite(number))return;
+ const intensity=Math.max(0,Math.min(100,Math.round(number)));if(intensity===currentIntensity())return;
+ const wasCrochet=!!lastGeometry?.apply_crochet;currentParams.crochet_intensity=intensity;invalidatePreview();
+ if(wasCrochet)loadGeometry(originalGeometry);
+ updateSelectionTexture();renderCanvas();showStatus(selectedSurfaceIds.size?'selection_ready':'choose_surface');refreshActionButtons();
+}
 function currentApplyCrochet(){return crochetCalculated&&selectedSurfaceIds.size>0&&previewSignature===selectionSignature();}
 function refreshActionButtons(){
  document.getElementById('btn-import-plate').disabled=!plateAvailable||importPending||actionPending;
  document.getElementById('object-select').disabled=importPending||actionPending;
  document.getElementById('surface-select').disabled=!originalGeometry||importPending||actionPending||applied;
+ document.getElementById('crochet-intensity').disabled=!originalGeometry||importPending||actionPending||applied;
+ document.getElementById('crochet-intensity').value=String(currentIntensity());
+ document.getElementById('intensity-value').textContent=currentIntensity()+'%';
  document.getElementById('btn-preview').disabled=!originalGeometry||!selectedSurfaceIds.size||importPending||previewPending||actionPending||applied;
  document.getElementById('btn-preview').textContent=t(previewPending&&pendingCrochet?'preview_working':'preview_button');
  document.getElementById('btn-apply').disabled=!currentApplyCrochet()||importPending||previewPending||actionPending||applied;
@@ -99,6 +110,6 @@ function chooseSurface(value){if(!originalGeometry||importPending||actionPending
 function selectSurfaceAt(id){if(surfaceCatalog.some(s=>s.id===id))chooseSurface(selectedSurfaceIds.size===1&&selectedSurfaceIds.has(id)?'':String(id));}
 function applyToPlate(){refreshActionButtons();if(document.getElementById('btn-apply').disabled)return;
  stopOperationPolling();operationId++;operationAction='apply_to_plate';
- actionPending=true;showStatus('applying');refreshActionButtons();sendToHost({type:'apply_to_plate',async:true,operation_id:operationId,name:currentParams.name,surface_ids:[...selectedSurfaceIds],preview_request_id:requestId});
+ actionPending=true;showStatus('applying');refreshActionButtons();sendToHost({type:'apply_to_plate',async:true,operation_id:operationId,name:currentParams.name,surface_ids:[...selectedSurfaceIds],crochet_intensity:currentIntensity(),preview_request_id:requestId});
 }
 """

@@ -73,5 +73,9 @@
     "refresh_objects": "Aggiorna oggetti",
     "error_object_changed": "L’oggetto o il piatto è cambiato. Aggiorna l’elenco e scegli di nuovo.",
     "error_choose_object": "Scegli un oggetto dall’elenco prima di importare."
-  }
+  },
+  "intensity_label": "Intensità del crochet",
+  "intensity_subtle": "Delicato",
+  "intensity_strong": "Marcato",
+  "intensity_help": "Lo 0% conserva la forma originale. Cambia l’intensità e premi Anteprima."
 }

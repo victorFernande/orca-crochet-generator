@@ -73,5 +73,9 @@
     "refresh_objects": "Actualiser les objets",
     "error_object_changed": "L’objet ou le plateau a changé. Actualisez la liste et choisissez à nouveau.",
     "error_choose_object": "Choisissez un objet dans la liste avant l’importation."
-  }
+  },
+  "intensity_label": "Intensité du crochet",
+  "intensity_subtle": "Discret",
+  "intensity_strong": "Prononcé",
+  "intensity_help": "0 % conserve la forme originale. Modifiez l’intensité, puis cliquez sur Aperçu."
 }

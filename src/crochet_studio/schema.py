@@ -36,6 +36,7 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "stitch_density_u": 20,
     "stitch_density_v": 28,
     "relief_depth_mm": 0.5,
+    "crochet_intensity": 100,
     "rim_style": "rolled",
     "has_drainage_holes": False,
     "drainage_hole_dia_mm": 6.0,
@@ -113,6 +114,7 @@ def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
     p["stitch_density_u"] = _clamp_int(int(raw.get("stitch_density_u", p["stitch_density_u"])), 8, 72)
     p["stitch_density_v"] = _clamp_int(int(raw.get("stitch_density_v", p["stitch_density_v"])), 8, 96)
     p["relief_depth_mm"] = round(_clamp(float(raw.get("relief_depth_mm", p["relief_depth_mm"])), 0.1, 5.0), 2)
+    p["crochet_intensity"] = _clamp_int(int(raw.get("crochet_intensity", p["crochet_intensity"])), 0, 100)
 
     p["has_drainage_holes"] = bool(raw.get("has_drainage_holes", p["has_drainage_holes"]))
     p["drainage_hole_dia_mm"] = round(_clamp(float(raw.get("drainage_hole_dia_mm", p["drainage_hole_dia_mm"])), 2.5, 14.0), 2)

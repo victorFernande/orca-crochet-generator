@@ -73,5 +73,9 @@
     "refresh_objects": "Objekte aktualisieren",
     "error_object_changed": "Objekt oder Druckplatte geändert. Liste aktualisieren und erneut wählen.",
     "error_choose_object": "Wähle vor dem Import ein Objekt aus der Liste."
-  }
+  },
+  "intensity_label": "Häkelintensität",
+  "intensity_subtle": "Dezent",
+  "intensity_strong": "Ausgeprägt",
+  "intensity_help": "0 % erhält die ursprüngliche Form. Intensität ändern, dann auf Vorschau klicken."
 }

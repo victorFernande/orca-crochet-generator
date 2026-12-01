@@ -394,7 +394,8 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             raise ValueError('A bandeja mudou. Atualize o modelo antes de aplicar o crochê.')
 
     def _start_plate_apply(self, msg, selected):
-        meshes = self._preview_jobs.completed_meshes(msg.get('preview_request_id'), selected)
+        meshes = self._preview_jobs.completed_meshes(msg.get('preview_request_id'), selected,
+                                                    msg.get('crochet_intensity', 100))
         if meshes is None:
             raise ValueError('Clique em Preview e aguarde o cálculo antes de aplicar.')
         capture = capture_plate_snapshot(orca.host, self._data_dir())
@@ -558,6 +559,7 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
                 if self._plate_origin is None or not self._imported_parts:
                     raise ValueError('Importe o modelo da bandeja antes de aplicar o crochê.')
                 params = normalize_params(dict(DEFAULT_PARAMS, selected_surface_ids=msg.get('surface_ids'),
+                                               crochet_intensity=msg.get('crochet_intensity', 100),
                                                active_color_slots=sorted({s for m in self._imported_parts for s in m.slot_colors}),
                                                auto_configure_slicer=False))
                 selected = params['selected_surface_ids']
@@ -570,7 +572,8 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
                 capture = capture_plate_snapshot(orca.host, self._data_dir())
                 self._validate_plate_origin(capture, self._plate_origin)
                 snapshot = capture['snapshot']
-                meshes = self._preview_jobs.completed_meshes(msg.get('preview_request_id'), selected)
+                meshes = self._preview_jobs.completed_meshes(msg.get('preview_request_id'), selected,
+                                                            params['crochet_intensity'])
                 if meshes is None:
                     raise ValueError('Clique em Preview e aguarde o cálculo antes de aplicar.')
                 name = sanitize_filename(str(msg.get('name') or self._imported_parts[0].name))

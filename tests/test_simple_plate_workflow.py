@@ -113,7 +113,9 @@ class TestSimplePlateWorkflow(unittest.TestCase):
             self.assertEqual(html.count('<button '),3)
             self.assertEqual(html.count('<select '),3)
             self.assertIn('<progress ',html)
-            for obsolete in ['type="range"','type="file"','btn-export','btn-random','seg-mode','preset-select','chip-wireframe']:
+            self.assertEqual(html.count('type="range"'),1)
+            self.assertIn('for="crochet-intensity"',html)
+            for obsolete in ['type="file"','btn-export','btn-random','seg-mode','preset-select','chip-wireframe']:
                 self.assertNotIn(obsolete,html)
 
     def test_orca_whole_triangle_paint_codes_are_decoded(self):
