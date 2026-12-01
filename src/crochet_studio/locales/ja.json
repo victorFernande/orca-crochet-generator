@@ -72,10 +72,10 @@
     "object_number": "オブジェクト {number}",
     "refresh_objects": "一覧を更新",
     "error_object_changed": "オブジェクトまたはプレートが変更されました。一覧を更新して再選択してください。",
-    "error_choose_object": "読み込む前に一覧からオブジェクトを選択してください。"
-  },
-  "intensity_label": "かぎ針編みの強さ",
-  "intensity_subtle": "控えめ",
-  "intensity_strong": "強め",
-  "intensity_help": "0%では元の形状を保持します。強さを変更してからプレビューを押してください。"
+    "error_choose_object": "読み込む前に一覧からオブジェクトを選択してください。",
+    "intensity_label": "かぎ針編みの強さ",
+    "intensity_subtle": "控えめ",
+    "intensity_strong": "強め",
+    "intensity_help": "0%では元の形状を保持します。強さを変更してからプレビューを押してください。"
+  }
 }

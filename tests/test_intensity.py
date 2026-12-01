@@ -16,6 +16,7 @@ from crochet_studio.preview_jobs import PreviewJobs
 from crochet_studio.plugin_main import CrochetStudioPageCapability
 from crochet_studio.schema import normalize_params
 from crochet_studio.studio_engine import build_studio_meshes, subdivide_mesh
+from crochet_studio.i18n import TRANSLATIONS, translate
 
 
 def wall():
@@ -38,9 +39,17 @@ def wait_for_preview(jobs, request_id):
 
 
 class TestIntensity(unittest.TestCase):
+    def test_intensity_text_is_loaded_in_every_offline_catalog(self):
+        for language, strings in TRANSLATIONS.items():
+            for key in ['intensity_label', 'intensity_subtle', 'intensity_strong', 'intensity_help']:
+                with self.subTest(language=language, key=key):
+                    self.assertIn(key, strings)
+                    self.assertNotEqual(translate(key, language), key)
+
     def test_default_clamps_and_invalid_values(self):
         self.assertEqual(normalize_params()['crochet_intensity'], 100)
         for raw, expected in [(-3, 0), (0, 0), (20, 20), (150, 100),
+                              (False, 100), (True, 100), (10**400, 100), (-10**400, 0),
                               (None, 100), ('bad', 100), (float('nan'), 100),
                               (float('inf'), 100)]:
             with self.subTest(raw=raw):

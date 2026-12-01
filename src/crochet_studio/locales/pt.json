@@ -72,10 +72,10 @@
     "object_number": "Objeto {number}",
     "refresh_objects": "Atualizar objetos",
     "error_object_changed": "O objeto ou a bandeja mudou. Atualize a lista e escolha novamente.",
-    "error_choose_object": "Escolha um objeto da lista antes de importar."
-  },
-  "intensity_label": "Intensidade do crochê",
-  "intensity_subtle": "Sutil",
-  "intensity_strong": "Marcado",
-  "intensity_help": "0% preserva a forma original. Altere a intensidade e clique em Preview."
+    "error_choose_object": "Escolha um objeto da lista antes de importar.",
+    "intensity_label": "Intensidade do crochê",
+    "intensity_subtle": "Sutil",
+    "intensity_strong": "Marcado",
+    "intensity_help": "0% preserva a forma original. Altere a intensidade e clique em Preview."
+  }
 }

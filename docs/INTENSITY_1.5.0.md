@@ -31,7 +31,7 @@ catalog descriptions. No remote release or OrcaCloud upload is part of the PR.
 
 ## Verification
 
-Local verification on 01/12/2026 passed: 99 plugin tests, 15 publisher tests,
+Local verification on 01/12/2026 passed: 100 plugin tests, 15 publisher tests,
 Python 3.12.12 build/wheel/smoke, release-version consistency and the seven-asset
 SHA-256 manifest. Node workflow checks and headless Chromium/WebGL passed for
 page/dock and all ten languages, including keyboard intensity changes, stale

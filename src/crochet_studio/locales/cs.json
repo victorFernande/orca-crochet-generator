@@ -72,10 +72,10 @@
     "object_number": "Objekt {number}",
     "refresh_objects": "Obnovit objekty",
     "error_object_changed": "Objekt nebo podložka se změnily. Obnovte seznam a vyberte znovu.",
-    "error_choose_object": "Před importem vyberte objekt ze seznamu."
-  },
-  "intensity_label": "Intenzita háčkování",
-  "intensity_subtle": "Jemná",
-  "intensity_strong": "Výrazná",
-  "intensity_help": "0 % zachová původní tvar. Změňte intenzitu a klikněte na Náhled."
+    "error_choose_object": "Před importem vyberte objekt ze seznamu.",
+    "intensity_label": "Intenzita háčkování",
+    "intensity_subtle": "Jemná",
+    "intensity_strong": "Výrazná",
+    "intensity_help": "0 % zachová původní tvar. Změňte intenzitu a klikněte na Náhled."
+  }
 }

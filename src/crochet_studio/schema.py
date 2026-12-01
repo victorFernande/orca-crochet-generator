@@ -64,6 +64,20 @@ def _clamp_int(val: int, min_val: int, max_val: int) -> int:
     return int(_clamp(float(val), float(min_val), float(max_val)))
 
 
+def _normalize_intensity(value: Any) -> int:
+    default = DEFAULT_PARAMS['crochet_intensity']
+    if isinstance(value, bool):
+        return default
+    # Clamp arbitrary-size JSON integers before the general float conversion.
+    if isinstance(value, int):
+        return max(0, min(100, value))
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        return default
+    return int(max(0., min(100., number))) if math.isfinite(number) else default
+
+
 def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
     """Sanitize and clamp parameters against strict 3D printing invariants."""
     p = copy.deepcopy(DEFAULT_PARAMS)
@@ -71,6 +85,7 @@ def normalize_params(raw: dict[str, Any] | None = None) -> dict[str, Any]:
         return p
 
     raw = dict(raw)
+    raw['crochet_intensity'] = _normalize_intensity(raw.get('crochet_intensity', p['crochet_intensity']))
     for key, default in p.items():
         if isinstance(default, (int, float)) and not isinstance(default, bool):
             try:

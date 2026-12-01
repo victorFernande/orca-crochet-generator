@@ -87,7 +87,7 @@ function host(message){return new Promise(resolve=>{pending.push(messages=>{for(
    for(const code of ['pt','en','es','it','fr','de','ja','ru','cs','zh']){
     await page.selectOption('#language-select',code);
     await page.waitForFunction(code=>language===code&&document.documentElement.lang===code,code);
-    const state=await page.evaluate(()=>({translated:[...document.querySelectorAll('[data-i18n]')].every(el=>el.textContent===t(el.dataset.i18n)),
+    const state=await page.evaluate(()=>({translated:[...document.querySelectorAll('[data-i18n]')].every(el=>Object.hasOwn(translations[language],el.dataset.i18n)&&el.textContent===t(el.dataset.i18n)),
      kept:lastGeometry===window.approvedGeometry&&requestId===window.approvedId&&currentApplyCrochet()&&currentParams.crochet_intensity===20,overflow:document.documentElement.scrollWidth>innerWidth}));
     assert.ok(state.translated,code);assert.ok(state.kept,'Language switch invalidated preview');assert.equal(state.overflow,false,'Overflow in '+code);
     assert.equal(await page.getByRole('slider',{name:await page.evaluate(()=>t('intensity_label')),exact:true}).count(),1);
