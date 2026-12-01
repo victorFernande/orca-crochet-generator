@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 8,
   "translations": {
+    "support_project": "Podpořit tento projekt",
     "tagline": "Váš model přímo z tiskové podložky.",
     "language_label": "Jazyk",
     "step_model": "Model z OrcaSliceru",

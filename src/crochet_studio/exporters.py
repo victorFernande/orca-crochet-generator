@@ -43,7 +43,7 @@ def write_binary_stl(filepath: Path | str, meshes: MeshData | Sequence[MeshData]
     total_triangles = sum(m.face_count for m in mesh_list)
 
     # 80-byte header
-    header_str = f"Orca Crochet Studio Binary STL (v1.4.1, {total_triangles} triangles)"
+    header_str = f"Orca Crochet Studio Binary STL (v1.4.2, {total_triangles} triangles)"
     header_bytes = header_str.encode("ascii", errors="replace")[:80].ljust(80, b"\x00")
 
     dtype_record = np.dtype(

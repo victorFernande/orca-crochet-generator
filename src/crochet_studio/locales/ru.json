@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 7,
   "translations": {
+    "support_project": "Поддержать проект",
     "tagline": "Ваша модель — прямо с печатного стола.",
     "language_label": "Язык",
     "step_model": "Модель OrcaSlicer",

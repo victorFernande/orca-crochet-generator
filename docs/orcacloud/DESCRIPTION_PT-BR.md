@@ -7,3 +7,6 @@ Três botões, seleção por clique ou lista, cores suportadas preservadas e dez
 Requer OrcaSlicer com SDK Python compatível com 2.5.1+, Python 3.12+ e NumPy 1.26+. O resultado é relevo geométrico procedural, não fios entrelaçados. Confira o fatiamento e os filamentos. O urso é ilustração da marca; nenhum modelo de exemplo acompanha o plugin.
 
 MIT · By @VictorFernande
+
+
+[Apoiar este projeto](https://buymeacoffee.com/victorfernande)

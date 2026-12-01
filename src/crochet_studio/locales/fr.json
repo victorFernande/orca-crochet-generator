@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 4,
   "translations": {
+    "support_project": "Soutenir ce projet",
     "tagline": "Votre modèle, directement depuis le plateau.",
     "language_label": "Langue",
     "step_model": "Modèle OrcaSlicer",

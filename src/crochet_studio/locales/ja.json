@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 6,
   "translations": {
+    "support_project": "このプロジェクトを支援",
     "tagline": "プレート上のモデルから、そのままかぎ針編みへ。",
     "language_label": "言語",
     "step_model": "OrcaSlicerのモデル",

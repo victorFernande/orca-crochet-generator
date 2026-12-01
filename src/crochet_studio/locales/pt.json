@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 0,
   "translations": {
+    "support_project": "Apoiar este projeto",
     "tagline": "Do seu modelo, direto da bandeja.",
     "language_label": "Idioma",
     "step_model": "Modelo do OrcaSlicer",

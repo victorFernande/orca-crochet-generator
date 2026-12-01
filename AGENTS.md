@@ -1,6 +1,6 @@
 # Project instructions
 
-This is Orca Crochet Studio 1.4.1, a native OrcaSlicer Python plugin.
+This is Orca Crochet Studio 1.4.2, a native OrcaSlicer Python plugin.
 Read README.md, docs/HANDOFF_IA.md and docs/ARCHITECTURE.md before changing behavior.
 
 Preserve the current simplified workflow: explicit active-plate import, choose ONE logical object if multiple, choose surface, explicit Preview, Apply approved copy. There are three action buttons; language/surface selectors and a conditional object selector. Do not add generators, presets, sliders, exports, advanced drawers or bundled example models to the interface without a new request.

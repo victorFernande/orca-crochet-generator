@@ -7,3 +7,6 @@ Three action buttons, surface picking by click or list, supported material color
 Requires OrcaSlicer with the Python SDK used by 2.5.1+, Python 3.12+ and NumPy 1.26+. The result is procedural geometric relief, not interwoven strands. Inspect slicing and filament assignments. The teddy is brand artwork; no example model is bundled.
 
 MIT · By @VictorFernande
+
+
+[Support this project](https://buymeacoffee.com/victorfernande)

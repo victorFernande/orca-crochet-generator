@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 9,
   "translations": {
+    "support_project": "支持这个项目",
     "tagline": "直接使用打印板上的模型。",
     "language_label": "语言",
     "step_model": "OrcaSlicer 模型",

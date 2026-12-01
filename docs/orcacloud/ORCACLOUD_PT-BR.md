@@ -27,3 +27,6 @@ MIT · By @VictorFernande
 Até 64 MiB e dois milhões de faces. Pintura de faces inteiras e slots suportados são preservados; pintura subdividida e materiais UV não suportados são recusados. Sem troca automática dos perfis de impressão.
 
 [GitHub](https://github.com/victorFernande/orca-crochet-generator) · [Releases](https://github.com/victorFernande/orca-crochet-generator/releases)
+
+
+[Apoiar este projeto](https://buymeacoffee.com/victorfernande)

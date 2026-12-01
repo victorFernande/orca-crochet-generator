@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 5,
   "translations": {
+    "support_project": "Dieses Projekt unterstützen",
     "tagline": "Ihr Modell, direkt von der Druckplatte.",
     "language_label": "Sprache",
     "step_model": "OrcaSlicer-Modell",

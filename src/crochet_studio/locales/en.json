@@ -5,6 +5,7 @@
   "direction": "ltr",
   "order": 1,
   "translations": {
+    "support_project": "Support this project",
     "tagline": "From your model, straight from the plate.",
     "language_label": "Language",
     "step_model": "OrcaSlicer model",

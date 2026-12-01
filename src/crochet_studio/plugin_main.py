@@ -48,6 +48,28 @@ from .studio_ui import get_studio_html
 from .branding import ICON_SVG_CONTENT
 
 
+
+def _open_support_requested(data, notify):
+    """Open only the fixed support URL, only after an explicit link click.
+
+    Keep navigation out of the plugin WebView so its current work stays visible.
+    The host's normal audit/permission checks still apply to the browser launch.
+    """
+    try:
+        message = json.loads(data) if isinstance(data, str) else data
+    except (TypeError, ValueError):
+        return False
+    if not isinstance(message, dict) or message.get('type') != 'open_support':
+        return False
+    try:
+        import webbrowser
+        opened = bool(webbrowser.open('https://buymeacoffee.com/victorfernande', new=2))
+    except Exception:
+        opened = False
+    notify({'type': 'support_result', 'ok': opened, 'url': 'https://buymeacoffee.com/victorfernande'})
+    return True
+
+
 def _orca_user_config_root(platform_name: str | None = None) -> Path:
     plat = platform_name or sys.platform
     if plat == "win32":
@@ -423,7 +445,7 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
         return get_studio_html(mode="page")
 
     def get_default_config(self) -> dict[str, Any]:
-        return {"version": "1.4.1"}
+        return {"version": "1.4.2"}
 
     @staticmethod
     def _build_import_summary(imported: list[Any], filename: str) -> dict[str, Any]:
@@ -449,6 +471,8 @@ class CrochetStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
 
     def on_message(self, data: Any) -> None:
         """Handle incoming WebView2 messages on the Main UI Thread."""
+        if _open_support_requested(data, self.post_message):
+            return
         try:
             msg = json.loads(data) if isinstance(data, str) else data
             if not isinstance(msg, dict):
@@ -644,6 +668,8 @@ class CrochetStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
             self._pending_messages.append(payload)
 
     def on_message(self, data: Any) -> None:
+        if _open_support_requested(data, self._post_to_panel):
+            return
         self._controller.on_message(data)
 
     def _on_close(self) -> None:
