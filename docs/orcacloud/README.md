@@ -19,3 +19,9 @@ python scripts/build_marketplace_preview.py
 To replace the approved captures, run scripts/import_marketplace_captures.py with explicit --original, --selected and --preview PNG paths. That tool validates resolution, copies exact bytes and records provenance.json. UI tests remain separate from these user-supplied native screenshots. The renderer checks text bounding boxes against the canvas. Review the resulting PNGs visually as well.
 
 DESCRIPTION_PT-BR.md and DESCRIPTION_EN.md contain short catalog copy. ORCACLOUD_PT-BR.md, ORCACLOUD_EN.md and ORCACLOUD_BILINGUAL.md contain full descriptions with public image links. PREVIEW.html provides a local bilingual preview. Publish the GitHub repository before pasting the linked images into OrcaCloud. Configure the icon separately in the new listing.
+
+## Intensity documentation — 1.5.0
+
+The descriptions and preview are generated from the PT-BR/EN text in scripts/build_marketplace_preview.py. Update that text and regenerate these files together to keep 0%, 100%, explicit Preview and the support footer consistent. The reported distortion remains a separate case; do not describe it as fixed by intensity control.
+
+Running the generator only writes local documentation. It does not publish a GitHub release or update OrcaCloud. ORCACLOUD_BILINGUAL.md is the source used by the existing release-published workflow; keep these changes for review until publication is explicitly requested. A documentation change alone does not require a new plugin binary, version or upload of 1.5.0.
